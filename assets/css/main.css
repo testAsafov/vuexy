@@ -1,0 +1,12 @@
+.main_page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.main_btn {
+    width: 130px;
+}

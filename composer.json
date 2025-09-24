@@ -1,0 +1,14 @@
+{
+    "require-dev": {
+        "phpunit/phpunit": "^9.0"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-functional": "php -S localhost:8000 -t . & sleep 2 && curl http://localhost:8000/wp-admin/admin-ajax.php?action=run_auth_tests"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    }
+}
