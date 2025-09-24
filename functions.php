@@ -1,13 +1,7 @@
 <?php
 add_action("init", "bc_login_process");
 
-// Подключаем функциональные тесты только в development
-if (defined('WP_DEBUG') && WP_DEBUG && file_exists(__DIR__ . '/tests/functional-tests.php')) {
-    require_once __DIR__ . '/tests/functional-tests.php';
-}
-
-function bc_login_process()
-{
+function bc_login_process() {
 	if (!session_id()) {
 		session_start();
 	}
@@ -21,6 +15,9 @@ function bc_login_process()
 
 		$_SESSION["login"] = $login;
 		$_SESSION["email"] = $email;
+
+		// Закрываем сессию после записи данных
+		session_write_close();
 
 		if (username_exists($login)) {
 			wp_redirect(home_url("/signup/?login=exists"));
@@ -65,38 +62,41 @@ function bc_login_process()
 		exit();
 	}
 
-    // АВТОРИЗАЦИЯ
-    if (isset($_POST["signin_user"]) && wp_verify_nonce($_POST["signin_user"], "signin")) {
-        $email_or_username = sanitize_text_field($_POST['email-username']);
-        
-        // Определяем, что ввел пользователь - email или логин
-        if (is_email($email_or_username)) {
-            // Если это email, получаем пользователя по email
-            $user = get_user_by('email', $email_or_username);
-            $user_login = $user ? $user->user_login : $email_or_username;
-        } else {
-            // Если это логин
-            $user_login = $email_or_username;
-        }
-        
-        $credentials = array(
-            'user_login' => $user_login,
-            'user_password' => $_POST['password'],
-            'remember' => isset($_POST['rememberme']) ? true : false
-        );
+	// АВТОРИЗАЦИЯ
+	if (isset($_POST["signin_user"]) && wp_verify_nonce($_POST["signin_user"], "signin")) {
+		// Закрываем сессию перед обработкой авторизации
+		session_write_close();
 
-        $user = wp_signon($credentials, false);
+		$email_or_username = sanitize_text_field($_POST["email-username"]);
 
-        if (is_wp_error($user)) {
-            wp_redirect(home_url('/signin/?login=failed'));
-            exit;
-        }
-        
-        wp_set_current_user($user->ID);
-        wp_set_auth_cookie($user->ID, true);
-        do_action('wp_login', $user->user_login, $user);
+		// Определяем, что ввел пользователь - email или логин
+		if (is_email($email_or_username)) {
+			// Если это email, получаем пользователя по email
+			$user = get_user_by("email", $email_or_username);
+			$user_login = $user ? $user->user_login : $email_or_username;
+		} else {
+			// Если это логин
+			$user_login = $email_or_username;
+		}
 
-        wp_redirect(home_url('/dashboard'));
-        exit;
-    }
+		$credentials = [
+			"user_login" => $user_login,
+			"user_password" => $_POST["password"],
+			"remember" => isset($_POST["rememberme"]) ? true : false,
+		];
+
+		$user = wp_signon($credentials, false);
+
+		if (is_wp_error($user)) {
+			wp_redirect(home_url("/signin/?login=failed"));
+			exit();
+		}
+
+		wp_set_current_user($user->ID);
+		wp_set_auth_cookie($user->ID, true);
+		do_action("wp_login", $user->user_login, $user);
+
+		wp_redirect(home_url("/dashboard"));
+		exit();
+	}
 }
