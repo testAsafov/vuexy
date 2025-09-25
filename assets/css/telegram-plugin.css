@@ -1,0 +1,9 @@
+.wptelegram-login-output-wrap {
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.tgme_widget_login_button {
+    border-radius: 0 !important;
+}

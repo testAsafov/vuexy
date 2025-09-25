@@ -51,6 +51,7 @@
     <!-- Page CSS -->
     <!-- Page -->
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/pages/page-auth.css"); ?>" />
+    <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/css/telegram-plugin.css"); ?>" />
 
     <!-- Helpers -->
     <script src="<?php echo get_theme_file_uri("/assets/vendor/js/helpers.js"); ?>"></script>
@@ -134,7 +135,7 @@
                       <input class="form-check-input" type="checkbox" id="remember-me" />
                       <label class="form-check-label" for="remember-me"> Remember Me </label>
                     </div>
-                    <a href="auth-forgot-password-basic.html">
+                    <a href="<?php echo home_url("/forgot-password"); ?>">
                       <p class="mb-0">Забыли пароль?</p>
                     </a>
                   </div>
@@ -159,12 +160,33 @@
                 }
                 ?>
 
-              <p class="text-center">
-                <span>Нет аккаунта?</span>
-                <a href="auth-register-basic.html">
-                  <span>Регистрация</span>
-                </a>
-              </p>
+                <p class="text-center">
+                    <span>Нет аккаунта?</span>
+                    <a href="<?php echo home_url("/signup"); ?>">
+                    <span>Зарегистрируйтесь</span>
+                    </a>
+                </p>
+
+                <div class="divider my-6">
+                    <div class="divider-text">или</div>
+                </div>
+
+                <div class="mb-6">
+                    <?php
+                    if ( function_exists( 'wptelegram_login' ) ) {
+                        $args = array(
+                            'show_user_photo' => false,
+                            'corner_radius'   => 15,
+                            'button_style'    => 'large',
+                            'show_if_user_is' => 'logged_out',
+                        );
+
+                    wptelegram_login( $args );
+                    } else {
+                        echo 'wptelegram_login doesn\' exist.';
+                    }
+                    ?>
+                </div>
             </div>
           </div>
           <!-- /Register -->
