@@ -34,21 +34,15 @@
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/fonts/flag-icons.css"); ?>" />
 
     <!-- Core CSS -->
-
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/rtl/core.css"); ?>" />
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/rtl/theme-default.css"); ?>" />
-
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/css/demo.css"); ?>" />
 
-    <!-- Vendors CSS -->
-    <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/libs/node-waves/node-waves.css"); ?>" />
-
-    <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css"); ?>" />
-    <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/libs/typeahead-js/typeahead.css"); ?>" />
     <!-- Vendor -->
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/libs/@form-validation/form-validation.css"); ?>" />
 
     <!-- Page CSS -->
+
     <!-- Page -->
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/pages/page-auth.css"); ?>" />
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/css/telegram-plugin.css"); ?>" />
@@ -198,22 +192,6 @@
         </div>
       </div>
     </div>
-
-    <!-- / Content -->
-
-    <!-- Core JS -->
-    <!-- build:js assets/vendor/js/core.js -->
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/jquery/jquery.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/popper/popper.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/js/bootstrap.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/node-waves/node-waves.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/hammer/hammer.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/i18n/i18n.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/typeahead-js/typeahead.js"); ?>"></script>
-    <script src="<?php echo get_theme_file_uri("/assets/vendor/js/menu.js"); ?>"></script>
-
-    <!-- endbuild -->
 
     <!-- Vendors JS -->
     <script src="<?php echo get_theme_file_uri("/assets/vendor/libs/@form-validation/popular.js"); ?>"></script>

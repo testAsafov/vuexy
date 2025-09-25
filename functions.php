@@ -1,4 +1,10 @@
 <?php
+add_action('wp_enqueue_scripts', 'bc_enqueue_assets');
+
+function bc_enqueue_assets() {
+    
+}
+
 add_action("init", "bc_login_process");
 
 function bc_login_process() {
