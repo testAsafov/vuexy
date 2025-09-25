@@ -51,7 +51,7 @@ function bc_login_process() {
 			wp_set_auth_cookie($user_id, true);
 			do_action("wp_login", $login, get_user_by("id", $user_id));
 
-			wp_redirect(home_url("/dashboard"));
+			wp_redirect(home_url("/logs"));
 			exit();
 		} else {
 			wp_redirect(home_url("/signup/?user=failed"));
@@ -96,7 +96,34 @@ function bc_login_process() {
 		wp_set_auth_cookie($user->ID, true);
 		do_action("wp_login", $user->user_login, $user);
 
-		wp_redirect(home_url("/dashboard"));
+		wp_redirect(home_url("/logs"));
 		exit();
 	}
+}
+
+add_action('wp_logout', 'bc_logout');
+
+function bc_logout() {
+    wp_redirect(home_url('/'));
+    exit();
+}
+
+add_action('login_form_login', 'redirect_default_login_page');
+
+function redirect_default_login_page() {
+    wp_redirect(home_url('/signin'));
+    exit;
+}
+
+add_action('template_redirect', 'bc_redirect_guests');
+
+function bc_redirect_guests() {
+    if (!is_user_logged_in()) {
+        $protected_pages = ['dashboard', 'logs'];
+        
+        if (is_page($protected_pages)) {
+            wp_redirect(home_url('/signin'));
+            exit;
+        }
+    }
 }

@@ -28,8 +28,20 @@
         <div class="main_page">
             <h1 class="h1 text-center" style="line-height: 1.2;">Добро&nbsp;пожаловать на&nbsp;сайт!</h1>
             <div class="d-flex gap-6">
-                <a class="btn btn-danger main_btn" href="<?php echo home_url("/signup"); ?>">Регистрация</a>
-                <a class="btn btn-primary main_btn" href="<?php echo home_url("/signin"); ?>">Войти</a>
+                <?php
+                if (is_user_logged_in()) {
+                    ?>
+                    <a class="btn btn-primary main_btn" href="<?php echo home_url("/logs"); ?>">Логи</a>
+                    <a class="btn btn-primary main_btn" href="<?php echo home_url("/wp-admin"); ?>">Админ панель</a>
+                    <a class="btn btn-danger main_btn" href="<?php echo wp_logout_url(home_url('/')) ?>">Выйти</a>
+                    <?php
+                } else {
+                    ?>
+                    <a class="btn btn-danger main_btn" href="<?php echo home_url("/signup"); ?>">Регистрация</a>
+                    <a class="btn btn-primary main_btn" href="<?php echo home_url("/signin"); ?>">Войти</a>
+                    <?php
+                }
+                ?>
             </div>
         </div>
     </body>
