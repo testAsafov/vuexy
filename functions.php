@@ -57,9 +57,6 @@ function bc_login_process() {
 			wp_redirect(home_url("/signup/?user=failed"));
 			exit();
 		}
-
-		wp_redirect(home_url("/signin/?user=created"));
-		exit();
 	}
 
 	// АВТОРИЗАЦИЯ
@@ -101,13 +98,6 @@ function bc_login_process() {
 	}
 }
 
-add_action('wp_logout', 'bc_logout');
-
-function bc_logout() {
-    wp_redirect(home_url('/'));
-    exit();
-}
-
 add_action('login_form_login', 'redirect_default_login_page');
 
 function redirect_default_login_page() {
@@ -127,3 +117,5 @@ function bc_redirect_guests() {
         }
     }
 }
+
+add_filter('show_admin_bar', '__return_false');

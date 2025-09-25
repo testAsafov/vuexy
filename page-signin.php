@@ -132,8 +132,13 @@
                 <div class="my-8">
                   <div class="d-flex justify-content-between">
                     <div class="form-check mb-0 ms-2">
-                      <input class="form-check-input" type="checkbox" id="remember-me" />
-                      <label class="form-check-label" for="remember-me"> Remember Me </label>
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="remember-me"
+                            name="rememberme"
+                        />
+                        <label class="form-check-label" for="remember-me">Запомнить меня</label>
                     </div>
                     <a href="<?php echo home_url("/forgot-password"); ?>">
                       <p class="mb-0">Забыли пароль?</p>

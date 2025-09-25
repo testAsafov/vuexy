@@ -1,3 +1,5 @@
+<!doctype html>
+
 <html
     lang="ru"
     class="light-style layout-wide customizer-hide"
@@ -44,5 +46,5 @@
                 ?>
             </div>
         </div>
-    </body>
-</html>
+
+<?php get_footer();

@@ -470,7 +470,7 @@
             </li>
             <li>
                 <div class="d-grid px-2 pt-2 pb-1">
-                <a class="btn btn-sm btn-danger d-flex" href="<?php echo wp_logout_url(home_url('/signin')) ?>" target="_blank">
+                <a class="btn btn-sm btn-danger d-flex" href="<?php echo wp_logout_url(home_url('/signin')) ?>">
                     <small class="align-middle">Выйти</small>
                     <i class="ti ti-logout ms-2 ti-14px"></i>
                 </a>
