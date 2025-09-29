@@ -1,7 +1,7 @@
 <!doctype html>
 
 <html
-  lang="en"
+  lang="ru"
   class="light-style layout-navbar-fixed layout-menu-fixed layout-compact"
   dir="ltr"
   data-theme="theme-default"
@@ -823,4 +823,5 @@
     <!-- Page JS -->
     <script src="<?php echo get_theme_file_uri("/assets/js/app-chat.js"); ?>"></script>
 
-<?php get_footer();
+    </body>
+</html>

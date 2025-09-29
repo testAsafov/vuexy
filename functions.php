@@ -1,16 +1,4 @@
 <?php
-add_action('wp_enqueue_scripts', 'bc_enqueue_telegram_assets');
-
-function bc_enqueue_telegram_assets() {
-    wp_enqueue_script(
-        'tg-script',
-        get_template_directory_uri() . '/tg-auth.js',
-        ['jquery'],
-        wp_get_theme()->get('Version'),
-        true
-    );
-}
-
 add_action("init", "bc_login_process");
 
 function bc_login_process() {
@@ -131,10 +119,3 @@ function bc_redirect_guests() {
 }
 
 add_filter('show_admin_bar', '__return_false');
-
-// --- Enqueues (split by page) ---
-// Keep functions.php tidy and include page-specific enqueues from /inc
-require_once get_template_directory() . '/inc/enqueue-signin.php';
-
-// --- HTML attributes & body classes ---
-require_once get_template_directory() . '/inc/html-attrs.php';

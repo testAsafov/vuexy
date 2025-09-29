@@ -29,5 +29,5 @@
             <h1 class="h1 text-center" style="line-height: 1.2;">Страница восстановления пароля</h1>
             <a class="btn btn-danger main_btn" href="<?php echo home_url("/"); ?>">На главную</a>
         </div>
-
-<?php get_footer();
+    </body>
+</html>
