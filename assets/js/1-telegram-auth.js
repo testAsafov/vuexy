@@ -1,6 +1,8 @@
 jQuery(document).ready(function($) {
     let authToken = null;
     let statusCheckInterval = null;
+    const submitBtn = document.querySelector('.submit-btn');
+    const initialText = submitBtn.textContent;
 
     // Обработка клика на кнопку авторизации
     $('.tg-button').on('click', function() {
@@ -8,6 +10,9 @@ jQuery(document).ready(function($) {
         const startMatch = href.match(/start=([^&]+)/);
         const startValue = startMatch ? decodeURIComponent(startMatch[1]) : '';
         authToken = startValue;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Ожидание входа через Telegram...';
 
         startStatusCheck()
     });
@@ -52,19 +57,28 @@ jQuery(document).ready(function($) {
                 if (response.status === 'success') {
                     stopStatusCheck();
                     showSuccess('Авторизация успешна! Перенаправляем...');
+
+                    setTimeout(function() {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = initialText;
+                    }, 2000);
                     
                     setTimeout(function() {
                         window.location = response.redirect;
-                    }, 1500);
+                    }, 1000);
                 }
             },
             error: function(xhr) {
                 if (xhr.status === 404) {
                     stopStatusCheck();
                     showError('Недействительный токен авторизации');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = initialText;
                 } else if (xhr.status === 410) {
                     stopStatusCheck();
                     showError('Время авторизации истекло');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = initialText;
                 }
             }
         });

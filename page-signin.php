@@ -149,7 +149,7 @@
                     </div>
                 </div>
                 <div class="mb-6">
-                    <button class="btn btn-primary d-grid w-100" type="submit">Войти</button>
+                    <button class="btn btn-primary d-grid w-100 submit-btn" type="submit">Войти</button>
                 </div>
                 <?php wp_nonce_field("signin", "signin_user"); ?>
                 </form>

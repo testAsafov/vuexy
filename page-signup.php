@@ -169,7 +169,7 @@
                         </label>
                     </div>
                     </div>
-                    <button class="btn btn-primary d-grid w-100">Создать аккаунт</button>
+                    <button class="btn btn-primary d-grid w-100 submit-btn">Создать аккаунт</button>
                     <?php wp_nonce_field("register", "register_user"); ?>
                 </form>
 
