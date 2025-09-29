@@ -203,20 +203,11 @@
                     <div class="divider-text">или</div>
                 </div>
 
-                <div class="mb-6">
+                <div class="mb-6 d-flex justify-content-center">
                     <?php
-                    if ( function_exists( 'wptelegram_login' ) ) {
-                        $args = array(
-                            'show_user_photo' => false,
-                            'corner_radius'   => 15,
-                            'button_style'    => 'large',
-                            'show_if_user_is' => 'logged_out',
-                        );
-
-                    wptelegram_login( $args );
-                    } else {
-                        echo 'wptelegram_login doesn\' exist.';
-                    }
+                        if (!is_user_logged_in()) {
+                            echo  '<button id="custom-telegram-auth" class="tg-button"></button>';
+                        }
                     ?>
                 </div>
 			</div>

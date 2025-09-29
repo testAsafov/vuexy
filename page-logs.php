@@ -34,7 +34,6 @@
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/fonts/flag-icons.css"); ?>" />
 
     <!-- Core CSS -->
-
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/rtl/core.css"); ?>" />
     <link rel="stylesheet" href="<?php echo get_theme_file_uri("/assets/vendor/css/rtl/theme-default.css"); ?>" />
 

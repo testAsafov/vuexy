@@ -1,8 +1,14 @@
 <?php
-add_action('wp_enqueue_scripts', 'bc_enqueue_assets');
+add_action('wp_enqueue_scripts', 'bc_enqueue_telegram_assets');
 
-function bc_enqueue_assets() {
-    
+function bc_enqueue_telegram_assets() {
+    wp_enqueue_script(
+        'tg-script',
+        get_template_directory_uri() . '/tg-auth.js',
+        ['jquery'],
+        wp_get_theme()->get('Version'),
+        true
+    );
 }
 
 add_action("init", "bc_login_process");
@@ -52,15 +58,15 @@ function bc_login_process() {
 
 		$user_id = wp_insert_user($user_data);
 
-		if (!is_wp_error($user_id)) {
-			wp_set_current_user($user_id);
+		if (is_wp_error($user_id)) {
+            wp_redirect(home_url("/signup/?user=failed"));
+			exit();
+		} else {
+            wp_set_current_user($user_id);
 			wp_set_auth_cookie($user_id, true);
 			do_action("wp_login", $login, get_user_by("id", $user_id));
 
 			wp_redirect(home_url("/logs"));
-			exit();
-		} else {
-			wp_redirect(home_url("/signup/?user=failed"));
 			exit();
 		}
 	}
@@ -88,7 +94,7 @@ function bc_login_process() {
 			"remember" => isset($_POST["rememberme"]) ? true : false,
 		];
 
-		$user = wp_signon($credentials, false);
+		$user = wp_signon($credentials);
 
 		if (is_wp_error($user)) {
 			wp_redirect(home_url("/signin/?login=failed"));
@@ -125,3 +131,10 @@ function bc_redirect_guests() {
 }
 
 add_filter('show_admin_bar', '__return_false');
+
+// --- Enqueues (split by page) ---
+// Keep functions.php tidy and include page-specific enqueues from /inc
+require_once get_template_directory() . '/inc/enqueue-signin.php';
+
+// --- HTML attributes & body classes ---
+require_once get_template_directory() . '/inc/html-attrs.php';
